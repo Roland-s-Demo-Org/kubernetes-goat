@@ -1,4 +1,4 @@
-FROM alpine AS build
+FROM alpine:3.25@sha256:5cae533270ab7301a6d13ec3c452b0c9e5b5072dd042cd66a03b3d870b7ee0f1 AS build
 LABEL MAINTAINER="Madhu Akula" INFO="Kubernetes Goat"
 
 WORKDIR /build
@@ -20,7 +20,7 @@ COPY home .
 RUN git clone https://github.com/madhuakula/toc-page-hugo-theme.git themes/toc-page \
     && /usr/bin/hugo
 
-FROM nginx:alpine-slim
+FROM nginx:alpine-slim@sha256:16e1ee2677b0d3bd86f318c5d92e53e77fd84ee60a51313f712b805367059865
 LABEL MAINTAINER="Madhu Akula" INFO="Kubernetes Goat"
 
 COPY --from=build /build/public /usr/share/nginx/html

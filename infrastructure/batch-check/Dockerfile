@@ -1,4 +1,4 @@
-FROM alpine:latest
+FROM alpine:3.25@sha256:5cae533270ab7301a6d13ec3c452b0c9e5b5072dd042cd66a03b3d870b7ee0f1
 LABEL MAINTAINER="Madhu Akula" INFO="Kubernetes Goat"
 
 RUN apk add --no-cache htop curl ca-certificates\
