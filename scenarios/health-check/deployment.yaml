@@ -14,7 +14,7 @@ spec:
       # Init container to detect and link the correct container runtime socket
       initContainers:
       - name: detect-runtime-socket
-        image: busybox:latest
+        image: busybox:1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5
         command: 
         - sh
         - -c
@@ -52,7 +52,7 @@ spec:
           privileged: true
       containers:
       - name: health-check
-        image: madhuakula/k8s-goat-health-check
+        image: madhuakula/k8s-goat-health-check:latest@sha256:19561147b9ef0b0840ca78af3a8efcac7b68bdc13b4fa1c505841af539bccfa7
         resources:
           limits:
             memory: "100Mi"
