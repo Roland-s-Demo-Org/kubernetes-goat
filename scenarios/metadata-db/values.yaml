@@ -41,6 +41,9 @@ resources:
     cpu: 30m
     memory: 60Mi
 
+podSecurityContext:
+  runAsNonRoot: true
+
 nodeSelector: {}
 
 tolerations: []
